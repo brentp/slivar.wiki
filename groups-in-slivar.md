@@ -24,7 +24,7 @@ where the headers indicate the labels that we can use in a `--group-expr`. Then 
     && INFO.gnomad_popmax_af < 1e-3 \ # variant must be rare in gnomad
 ```
 
-This would add an INFO field of `denovo=$proband` to any variant that matches this criteria. The first column, in this case `proband` is used as the entry in the INFO field. Note that these labels are for human-readability, only, they can be whatever the user choose, for example, the above header could instead by:
+This would add an INFO field of `denovo=$proband` to any variant that matches this criteria. The first column, in this case `proband` is used as the entry in the INFO field. Note that these labels are for human-readability, only, they can be whatever the user choose, for example, the above header could instead be:
 `#affected mom dad unaffected` if that makes the expressions more readable.
  
 ## somatic variants
