@@ -3,7 +3,11 @@
 ### motivation
 [vcfanno](https://github.com/brentp/vcfanno) is good at providing flexible annotation of VCFs with VCFs, BEDs, and other tabix-able files. It is very fast and does decent parallelization. However, given a very dense file like [gnomad](https://gnomad.broadinstitute.org) whole genomes, it must parse a lot of data (the whole genomes file is > 600GB!). 
 
-Often, a user only requires 1 or 2 fields from that file. `gnotate` facilitates the extraction and encoding of a single field from a VCF/BCF into a compressed, reduced format. It stores each chromosome in 2(*) separate files:
+Often, a user only requires 1 or 2 fields from that file. 
+
+## gnotate: a minimal representation of a single INFO field.
+
+`gnotate` facilitates the extraction and encoding of a single field from a VCF/BCF into a compressed, reduced format. It stores each chromosome in 2(*) separate files:
 * a 64 bit integer that encodes:
   + position up to 2^28 (which is more than enough for the longest human chromosome)
   + encoded REF and ALT allele
