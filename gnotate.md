@@ -41,3 +41,15 @@ slivar make-gnotate --prefix gnomad-popmax-AF --field popmax_AF \
 This will create `gnomad-popmax-AF.zip`.
 
 ## Annotating with gnotate files.
+
+To use these files, we can specify --gnotate for each zip file in any of the `slivar` sub-commands. There is a `slivar gnotate` command if the only action required is annotation:
+
+```
+slivar gnotate \
+    --gnotate gnomad-popmax-AF.zip \
+    --gnotate gnomad-num-hom-alt.zip \
+    --vcf $my_cohort_vcf \
+    --out my.annotated.bcf
+```
+
+Once this command is completed, the `my.annotated.bcf` will contain INFO fields for `gnomad_popmax_AF` and `gnomad_num_hom_alt`. Note that those info file names are taken from the name of the .zip file so naming of those is important.
