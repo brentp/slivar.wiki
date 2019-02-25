@@ -64,4 +64,8 @@ An expression for this might look like:
     && spouse.alts == 0 \ # make sure the variant did not come from spouse.
     && proportion_kids_with_alt(kids) > 0.25"
 ```
-So, here, we have specified a *de novo* in `f1` that must appear in at least 25% of its offspring.
+So, here, we have specified a *de novo* in `f1` that must appear in at least 25% of its offspring. We must provide the implementation of the `proportion_kids_with_alt` function in a file and pass it via `--load`. An implementation might look like:
+```Javascript
+function proportion_kids_with_alt(kids) {
+}
+```
