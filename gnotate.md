@@ -56,6 +56,6 @@ slivar gnotate \
     --out my.annotated.bcf
 ```
 
-Once this command is completed, the `my.annotated.bcf` will contain INFO fields for `gnomad_popmax_AF` and `gnomad_num_hom_alt`. Note that those info file names are taken from the name of the .zip file so naming of those is important.
+Once this command is completed, the `my.annotated.bcf` will contain INFO fields for `gnomad_popmax_AF` and `gnomad_num_hom_alt`. The INFO field names are taken from the name of the .zip file so naming of those is important.
 
 Note that if using `--gnotate` in, for example the `slivar expr` sub-command, the "gnotation" takes place first so that the result (in this case `gnomad_popmax_AF` or `gnomad_num_hom_alt`) will be available for use in the filter expression.
