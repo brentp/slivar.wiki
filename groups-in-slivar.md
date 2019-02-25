@@ -67,5 +67,14 @@ An expression for this might look like:
 So, here, we have specified a *de novo* in `f1` that must appear in at least 25% of its offspring. We must provide the implementation of the `proportion_kids_with_alt` function in a file and pass it via `--load`. An implementation might look like:
 ```Javascript
 function proportion_kids_with_alt(kids) {
+    var n = 0
+    for(i=0; i < kids.length; i++){
+      if(kids[i].alts == 1 && kid.AB < 0.2 && kid.AB < 0.8){
+          n += 1
+      }
+    }
+    return n / kids.length
 }
 ```
+
+This function can be as simple or complex as needed. Note that it does not assume anything about the length of the `kids` array, which is a requirement for this example. This function would be placed in a file and passed to `slivar` with the `--load` argument.
