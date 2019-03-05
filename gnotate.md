@@ -26,23 +26,17 @@ A gnotate file is simply a zip file with this information encoded.
 
 ## creating `gnotate` files.
 
-The following command will make a gnotate zip file of the `controls_nhomalt` field (number of homozygous alternates in gnomad controls) using the exomes and genomes files.
+The following command will make a gnotate zip file of the `controls_nhomalt` field (number of homozygous alternates in gnomad controls) and the maximum allele frequency in any subpopulation using the exomes and genomes files.
 
 ```
-slivar make-gnotate --prefix gnomad-num-hom-alt --field controls_nhomalt \
+slivar make-gnotate --prefix gnomad-2.1 \
+    --field controls_nhomalt:gnomad_nhomalt \
+    --field popmax_AF:gnomad_popmax_af \
     gnomad.exomes.r2.1.sites.vcf.bgz \
     gnomad.genomes.r2.1.sites.chr*.vcf.bgz
 ```
 
-The output will be `gnomad-num-hom-alt.zip`. To make a similar zip for the maximum allele frequency among the populations in gnomad (popmax_AF, we do:
-
-```
-slivar make-gnotate --prefix gnomad-popmax-AF --field popmax_AF \
-    gnomad.exomes.r2.1.sites.vcf.bgz \
-    gnomad.genomes.r2.1.sites.chr*.vcf.bgz
-```
-
-This will create `gnomad-popmax-AF.zip`.
+The output will be `gnomad-2.1.zip`. The format of the `--field` argument is: `$info_field:$new_name`. The `$new_name` will be used when annotating later files with the zip created here so it should be descriptive. 
 
 ## Annotating with gnotate files.
 
@@ -50,12 +44,10 @@ To use these files, we can specify --gnotate for each zip file in any of the `sl
 
 ```
 slivar gnotate \
-    --gnotate gnomad-popmax-AF.zip \
-    --gnotate gnomad-num-hom-alt.zip \
+    --gnotate gnomad-2.1.zip \
     --vcf $my_cohort_vcf \
+    --expr "INFO.gnomad_nhomalt < 2" \ # variants absent from gnomad-2.1.zip will have a value of -1 for this.
     --out my.annotated.bcf
 ```
 
-Once this command is completed, the `my.annotated.bcf` will contain INFO fields for `gnomad_popmax_AF` and `gnomad_num_hom_alt`. The INFO field names are taken from the name of the .zip file so naming of those is important.
-
-Note that if using `--gnotate` in, for example the `slivar expr` sub-command, the "gnotation" takes place first so that the result (in this case `gnomad_popmax_AF` or `gnomad_num_hom_alt`) will be available for use in the filter expression.
+Once this command is completed, the `my.annotated.bcf` will contain INFO fields for `gnomad_nhomalt` and `gnomad_popmax_af`. The `--expr` here is optional, but, as with using `--gnotate` in, for example the `slivar expr` sub-command, the "gnotation" takes place first so that the result (in this case `gnomad_nhomalt`) will be available for use in the filter expression.
