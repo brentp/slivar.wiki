@@ -18,12 +18,12 @@ In some cases, we may want to modify a field before adding it to the VCF. We can
 
 ```
 slivar make-gnotate \
-    --message "spliceai annotations for academic use only." 
-    -e "spliceai:Math.max(INFO.DS_AG, INFO.DS_AL, INFO.DS_DG, INFO.DS_DL)" \
+    --message "spliceai annotations for academic use only." \
+    --expr "spliceai:Math.max(INFO.DS_AG, INFO.DS_AL, INFO.DS_DG, INFO.DS_DL)" \
     --field spliceai \
-    --prefix spliceai 
+    --prefix spliceai \
     exome_splice_ai.vcf.gz
 ````
 
-Here, we take the max value of `DS_AG`, `DS_AL`, `DS_DG`, and `DS_DL` and put them into a new field named 'spliceai". Then we extract `spliceai` and add it to the zip under that name.
+Here, we use an `expr`ession to take the max value of `DS_AG`, `DS_AL`, `DS_DG`, and `DS_DL` and put them into a new field named 'spliceai". Then we extract `spliceai` and add it to the zip under that name.
 The message added to the zip file will be printed each time this zip file is used to `gnotate` a query VCF.
