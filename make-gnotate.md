@@ -27,3 +27,5 @@ slivar make-gnotate \
 
 Here, we use an `expr`ession to take the max value of `DS_AG`, `DS_AL`, `DS_DG`, and `DS_DL` and put them into a new field named 'spliceai". Then we extract `spliceai` and add it to the zip under that name.
 The message added to the zip file will be printed each time this zip file is used to `gnotate` a query VCF.
+
+**Note** that --expr does not itself add a field to the zip file, it simply creates a new field that must be added with a subsequent `--field`.
