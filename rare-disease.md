@@ -1,4 +1,4 @@
-# using slivar for rare diseases
+# using slivar for rare disease research
 
 ## denovo
 
