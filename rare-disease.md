@@ -53,8 +53,8 @@ here, `trio_hets` defined in `functions.js` finds variants that are heterozygous
 The `-f BCSQ` argument tells `slivar` that the effect is in the `BCSQ` field in the INFO column of the VCF. 
 The `-i 2` argument tells `slivar` that the 2nd (| delimited) column in the BCSQ record contains the gene name used for grouping. 
 `slivar` then finds pairs of variants that are both het in the kid and het opposite parents so that we know they came from opposite haplotypes (this is `phase-by-inheritance`). 
-The output is a VCF of only comp-het variants with an extra INFO field of e.g.
 
+The output is a VCF of only comp-het variants with an extra INFO field of e.g.
 ```
 slivar_comphet=16/1250304/CGAG/C/$gene/$sample
 ```
