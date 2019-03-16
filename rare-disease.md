@@ -6,15 +6,15 @@ for *de novo* variants, this command:
 
 ```
 slivar expr \
-        --ped $ped \
-        --vcf $vcf \
-        --pass-only \
-        --js functions.js \
-        --info 'variant.FILTER == "PASS" && (!variant.is_multiallelic) && INFO.gnomad_popmax_af < 0.001' \
-        --trio 'DN:trio_denovo(kid, dad, mom) && !("gnomad_popmax_af_controls_filter" in INFO)' \
-        -g ./gnomad.hg37.zip \
-        -g ./spliceai.hg37.zip \
-   | bcftools csq -f $ref37 -g $gff -l -
+    --ped $ped \
+    --vcf $vcf \
+    --pass-only \
+    --js functions.js \
+    --info 'variant.FILTER == "PASS" && (!variant.is_multiallelic) && INFO.gnomad_popmax_af < 0.001' \
+    --trio 'DN:trio_denovo(kid, dad, mom) && !("gnomad_popmax_af_controls_filter" in INFO)' \
+    -g ./gnomad.hg37.zip \
+    -g ./spliceai.hg37.zip \
+  | bcftools csq -f $ref37 -g $gff -l -
 ```
 
 works quite well. Note that it:
@@ -36,16 +36,16 @@ This command results in **~3-6 high-quality candidate variants** per trio exome 
 for example:
 ```Bash
 slivar expr \
-        --ped $ped \
-        --vcf $vcf \
-        --pass-only \
-        --js functions.js \
-        --info 'INFO.MQ > 40 && variant.FILTER == "PASS" && (!variant.is_multiallelic) && INFO.gnomad_popmax_af < 0.005' \
-        --trio 'recessive:trio_autosomal_recessive(kid, dad, mom) && !("gnomad_popmax_af_controls_filter" in INFO)' \ 
-        -g ./gnomad.hg37.zip \ 
-    | bcftools csq -f $ref37 -g $gff -l - \
-    |  ./src/slivar compound-hets -p $ped -f BCSQ -i 2  \
-    > comphets.vcf.gz
+    --ped $ped \
+    --vcf $vcf \
+    --pass-only \
+    --js functions.js \
+    --info 'INFO.MQ > 40 && variant.FILTER == "PASS" && (!variant.is_multiallelic) && INFO.gnomad_popmax_af < 0.005' \
+    --trio 'recessive:trio_autosomal_recessive(kid, dad, mom) && !("gnomad_popmax_af_controls_filter" in INFO)' \ 
+    -g ./gnomad.hg37.zip \ 
+  | bcftools csq -f $ref37 -g $gff -l - \
+  |  ./src/slivar compound-hets -p $ped -f BCSQ -i 2  \
+  > comphets.vcf.gz
 ```
 
 here, `trio_hets` defined in `functions.js` finds variants that are heterozygous in the kid and 1 (and only 1) parent. The result is annotated using `bcftools` and then sent to `slivar compound-hets`. 
