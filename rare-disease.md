@@ -41,7 +41,7 @@ slivar expr \
     --pass-only \
     --js functions.js \
     --info 'INFO.MQ > 40 && variant.FILTER == "PASS" && (!variant.is_multiallelic) && INFO.gnomad_popmax_af < 0.005' \
-    --trio 'recessive:trio_autosomal_recessive(kid, dad, mom) && !("gnomad_popmax_af_controls_filter" in INFO)' \ 
+    --trio 'recessive:trio_hets(kid, dad, mom) && !("gnomad_popmax_af_controls_filter" in INFO)' \ 
     -g ./gnomad.hg37.zip \ 
   # annotate with bcftools. this can also be VEP or snpEff
   | bcftools csq -f $ref37 -g $gff -l - \
