@@ -43,9 +43,11 @@ slivar expr \
     --info 'INFO.MQ > 40 && variant.FILTER == "PASS" && (!variant.is_multiallelic) && INFO.gnomad_popmax_af < 0.005' \
     --trio 'recessive:trio_autosomal_recessive(kid, dad, mom) && !("gnomad_popmax_af_controls_filter" in INFO)' \ 
     -g ./gnomad.hg37.zip \ 
+  # annotate with bcftools. this can also be VEP or snpEff
   | bcftools csq -f $ref37 -g $gff -l - \
+  # tell slivar that the gene info is in the 2nd column of the BCSQ INFO field
   |  ./src/slivar compound-hets -p $ped -f BCSQ -i 2  \
-  > comphets.vcf.gz
+  > comphets.vcf
 ```
 
 here, `trio_hets` defined in `functions.js` finds variants that are heterozygous in the kid and 1 (and only 1) parent. The result is annotated using `bcftools` and then sent to `slivar compound-hets`. 
