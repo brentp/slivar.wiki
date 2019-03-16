@@ -24,4 +24,35 @@ works quite well. Note that it:
 + uses [function.js](https://github.com/brentp/slivar/blob/master/js/functions.js) to define `trio_denovo`.
 + pipes to `bcftools csq` for annotation with e.g. `missense`, `stop_gained`, etc.
 
-This command results in **~4-8 high-quality candidate variants** per trio exome and **takes ~30 seconds** to run (faster on a fast disk).
+This command results in **~3-6 high-quality candidate variants** per trio exome and **takes ~30 seconds** to run (faster on a fast disk).
+
+## compound heterozygotes
+
+`slivar` provides some machinery for finding compound heterozygotes in trios. The steps are:
+1. use slivar to filter to rare recessive variants
+1. pipe to an effect annotator like bcftools csq, VEP, or snpEff
+1. pipe to `slivar compound-hets`
+
+for example:
+```Bash
+slivar expr \
+        --ped $ped \
+        --vcf $vcf \
+        --pass-only \
+        --js functions.js \
+        --info 'INFO.MQ > 40 && variant.FILTER == "PASS" && (!variant.is_multiallelic) && INFO.gnomad_popmax_af < 0.005' \
+        --trio 'recessive:trio_autosomal_recessive(kid, dad, mom) && !("gnomad_popmax_af_controls_filter" in INFO)' \ 
+        -g ./gnomad.hg37.zip \ 
+    | bcftools csq -f $ref37 -g $gff -l - \
+    |  ./src/slivar compound-hets -p $ped -f BCSQ -i 2  \
+    > comphets.vcf.gz
+```
+
+here, `trio_hets` defined in `functions.js` finds variants that are heterozygous in the kid and 1 (and only 1) parent. The results is annotated using `bcftools` and then sent to `slivar compound-hets`. The `-f BCSQ` argument tells `slivar` that the effect is in the `BCSQ` field in the INFO column of the VCF. The `-i 2` argument tells `slivar` that the 2nd (| delimited) column in the BCSQ record contains the gene name used for grouping. `slivar` then finds pairs of variants that are both het in the kid and het opposite parents so that we know they came from opposite haplotypes. The output is a VCF of only comp-het variants with an extra INFO field of e.g.
+
+```
+slivar_comphet=16/1250304/CGAG/C/$gene/$sample
+```
+which indicates that the current variant is compound-heterozygous in `$sample` with the variant at `16:1250304` in `$gene`. 
+
+Even with a less stringent frequency filter of `< 0.005` and no filter on variant function (e.g. allowing synonymous). This can reduce the number of candidate pairs of variants down to about 1 dozen in a standard trio.
