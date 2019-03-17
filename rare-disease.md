@@ -28,8 +28,8 @@ This command results in **~3-6 high-quality candidate variants** per trio exome 
 
 ## compound heterozygotes
 
-`slivar` provides some machinery for finding compound heterozygotes in trios using **phase-by-inheritance**. The steps are:
-1. use slivar to filter to rare recessive variants
+`slivar` provides some machinery for finding compound heterozygotes in trios using **phase-by-inheritance**. It also reports variant-pairs where 1 side is a de novo. It assumes the input has already been filtered to high-quality variants. The steps are:
+1. use slivar to filter to rare heterozygous (or denovo) variants
 1. pipe to an effect annotator like bcftools csq, VEP, or snpEff
 1. pipe to `slivar compound-hets`
 
