@@ -21,7 +21,7 @@ works quite well. Note that it:
 
 + annotates with the gnomad and spliceai files (via -g) linked [here](https://github.com/brentp/slivar/releases/tag/v0.0.6) and then uses the gnomad allele frequency for filtering.
 + filters out variants that are PASS in the query VCF, but non-PASS in gnomad. This turns out to be quite a good filter.
-+ uses [function.js](https://github.com/brentp/slivar/blob/master/js/functions.js) to define `trio_denovo`.
++ uses [function.js](https://github.com/brentp/slivar/blob/master/js/slivar-functions.js) to define `trio_denovo`.
 + pipes to `bcftools csq` for annotation with e.g. `missense`, `stop_gained`, etc.
 
 This command results in **~3-6 high-quality candidate variants** per trio exome and **takes ~30 seconds** to run (faster on a fast disk).
