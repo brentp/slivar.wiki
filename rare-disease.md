@@ -63,3 +63,49 @@ slivar_comphet=16/1250304/CGAG/C/$gene/$sample
 which indicates that the current variant is compound-heterozygous in `$sample` with the variant at `16:1250304` in `$gene`. 
 
 Even with a less stringent frequency filter of `< 0.005` and no filter on variant function (e.g. allowing synonymous). This can reduce the number of candidate pairs of variants down to about 1 dozen in a standard trio.
+
+
+## Full analysis for trios with unaffected parents
+
+With a `my.js` file containing:
+```javascript
+// hi quality variants
+function hq(kid, mom, dad) {
+    return kid.DP > 7 && mom.DP > 7 && dad.DP > 7 \
+         && mom.GQ > 10 && dad.GQ > 10 && kid.GQ > 10 \
+         && !('gnomad_popmax_af_filter' in INFO) && variant.FILTER == 'PASS' \
+         && (!variant.is_multiallelic)
+}
+```
+
+we can find single-variant denovos, x-linked denovos, recessives for X and autosome with:
+```
+slivar expr --vcf $bcf --ped $ped \
+     --pass-only \
+    --js my.js \
+    -g gnomad.hg37.zip \
+     --trio "denovo:hq(kid, mom, dad) && mom.alts == 0 && dad.alts == 0 && kid.alts == 1 && kid.AB > 0.25 && kid.AB < 0.75 && INFO.gnomad_popmax_af_controls < 0.001 && ((mom.AD[1] + dad.AD[1])  
+< 2)" \
+   --trio "x_denovo:hq(kid, mom, dad) && kid.sex == 'male' && mom.alts == 0 && dad.alts == 0 && kid.alts >= 1 && kid.AB > 0.3 && INFO.gnomad_popmax_af_controls < 0.01 && ((mom.AD[1] + dad.AD[1]]
+) < 2)" \
+     --trio "recessive:hq(kid, mom, dad) && mom.alts == 1 && dad.alts == 1 && kid.alts == 2 && INFO.gnomad_popmax_af_controls < 0.01" \
+     --trio "x_recessive:hq(kid, mom, dad) && mom.alts == 1 && dad.alts == 0 && kid.alts >= 1 && variant.CHROM == 'X' && INFO.gnomad_popmax_af < 0.01 && kid.sex == 'male' && mom.AB > 0.2 && momm
+.AB < 0.8 && kid.AB > 0.3" \
+    -o vcfs/$sample.bcf
+```
+
+and we can then find compound-heterozygotes with:
+
+```
+slivar expr --vcf $bcf --ped $ped \
+    --js my.js \
+     -g gnomad.hg37.zip \
+     --pass-only \
+     --trio "lenient_denovo:hq(kid, mom, dad) && mom.alts == 0 && dad.alts == 0 && kid.alts == 1 && kid.AB > 0.25 && kid.AB < 0.75 && INFO.gnomad_popmax_af_controls < 0.01 && ((mom.AD[1] + dad..
+AD[1]) < 2)" \
+     --trio "lenient_ar:hq(kid, mom, dad) && (mom.alts == 1 || dad.alts == 1) && kid.alts >= 1 && mom.alts != -1 && dad.alts != -1 &&  (kid.AB > 0.25 && kid.AB < 0.75) && INFO.gnomad_popmax_af__
+controls < 0.005" \
+      | bcftools csq -s - --ncsq 40 -g $gff -l -f $fasta - -O u \
+      | slivar compound-hets -p $ped > vcfs/$sample.ch.vcf
+```
+
