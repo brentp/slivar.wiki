@@ -81,7 +81,7 @@ slivar expr --vcf $vcf --ped $ped \
     --trio "x_recessive:x_recessive(kid, mom, dad) && hqrv(variant, INFO, 0.01)" \
      | bcftools csq -s - --ncsq 40 -g $gff -l -f $fasta - -o vcfs/$sample.vcf
 
-# find compount hets, including where 1 end is a denovo
+# find compound hets, including where 1 end is a denovo
 slivar expr --vcf $vcf --ped $ped \
     --js my.js \
      -g gnomad.hg37.zip \
