@@ -67,45 +67,26 @@ Even with a less stringent frequency filter of `< 0.005` and no filter on varian
 
 ## Full analysis for trios with unaffected parents
 
-With a `my.js` file containing:
-```javascript
-// hi quality variants
-function hq(kid, mom, dad) {
-    return kid.DP > 7 && mom.DP > 7 && dad.DP > 7 \
-         && mom.GQ > 10 && dad.GQ > 10 && kid.GQ > 10 \
-         && !('gnomad_popmax_af_filter' in INFO) && variant.FILTER == 'PASS' \
-         && (!variant.is_multiallelic)
-}
-```
+The following 2 command encapsulate the current best-practices for finding denovos, x-linked denovos, recessives for X and autosome (including compound hets). For exomes, **these 2 commands will often result in ~20 variants per trio without even considering the variant effect (missense/synonymous/etc)**. And 20 of those variants are pairs of a compound-het so the number of uniq genes is often under < 10.
 
-we can find single-variant denovos, x-linked denovos, recessives for X and autosome with:
 ```
-slivar expr --vcf $bcf --ped $ped \
+slivar expr --vcf $vcf --ped $ped \
      --pass-only \
     --js my.js \
     -g gnomad.hg37.zip \
-     --trio "denovo:hq(kid, mom, dad) && mom.alts == 0 && dad.alts == 0 && kid.alts == 1 && kid.AB > 0.25 && kid.AB < 0.75 && INFO.gnomad_popmax_af_controls < 0.001 && ((mom.AD[1] + dad.AD[1])  
-< 2)" \
-   --trio "x_denovo:hq(kid, mom, dad) && kid.sex == 'male' && mom.alts == 0 && dad.alts == 0 && kid.alts >= 1 && kid.AB > 0.3 && INFO.gnomad_popmax_af_controls < 0.01 && ((mom.AD[1] + dad.AD[1]]
-) < 2)" \
-     --trio "recessive:hq(kid, mom, dad) && mom.alts == 1 && dad.alts == 1 && kid.alts == 2 && INFO.gnomad_popmax_af_controls < 0.01" \
-     --trio "x_recessive:hq(kid, mom, dad) && mom.alts == 1 && dad.alts == 0 && kid.alts >= 1 && variant.CHROM == 'X' && INFO.gnomad_popmax_af < 0.01 && kid.sex == 'male' && mom.AB > 0.2 && momm
-.AB < 0.8 && kid.AB > 0.3" \
-    -o vcfs/$sample.bcf
-```
+    --trio "denovo:denovo(kid, mom, dad) && hqrv(variant, INFO, 0.001)" \
+    --trio "x_denovo:x_denovo(kid, mom, dad) && hqrv(variant, INFO, 0.01)" \
+    --trio "recessive:recessive(kid, mom, dad) && hqrv(variant, INFO, 0.01)" \
+    --trio "x_recessive:x_recessive(kid, mom, dad) && hqrv(variant, INFO, 0.01)" \
+     | bcftools csq -s - --ncsq 40 -g $gff -l -f $fasta - -o vcfs/$sample.vcf
 
-and we can then find compound-heterozygotes with:
-
-```
-slivar expr --vcf $bcf --ped $ped \
+# find compount hets, including where 1 end is a denovo
+slivar expr --vcf $vcf --ped $ped \
     --js my.js \
      -g gnomad.hg37.zip \
      --pass-only \
-     --trio "lenient_denovo:hq(kid, mom, dad) && mom.alts == 0 && dad.alts == 0 && kid.alts == 1 && kid.AB > 0.25 && kid.AB < 0.75 && INFO.gnomad_popmax_af_controls < 0.01 && ((mom.AD[1] + dad..
-AD[1]) < 2)" \
-     --trio "lenient_ar:hq(kid, mom, dad) && (mom.alts == 1 || dad.alts == 1) && kid.alts >= 1 && mom.alts != -1 && dad.alts != -1 &&  (kid.AB > 0.25 && kid.AB < 0.75) && INFO.gnomad_popmax_af__
-controls < 0.005" \
+     --trio "lenient_denovo:denovo(kid, mom, dad) && hqrv(variant, INFO, 0.005)" \
+     --trio "lenient_ar:lenient_ar(kid, mom, dad) && hqrv(variant, INFO, 0.01) && INFO.gnomad_nhomalt_controls < 4" \
       | bcftools csq -s - --ncsq 40 -g $gff -l -f $fasta - -O u \
-      | slivar compound-hets -p $ped > vcfs/$sample.ch.vcf
+      | slivar compound-hets -p $ped > vcfs/$sample.comp-hets.vcf
 ```
-
