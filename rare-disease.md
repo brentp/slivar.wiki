@@ -68,6 +68,7 @@ Even with a less stringent frequency filter of `< 0.005` and no filter on varian
 ## Full analysis for trios with unaffected parents
 
 The following 2 command encapsulate the current best-practices for finding denovos, x-linked denovos, recessives for X and autosome (including compound hets). For exomes, **these 2 commands will often result in ~20 variants per trio without even considering the variant effect (missense/synonymous/etc)**. And a majority of those variants are pairs of a compound-het so the number of unique genes is often under < 10.
+The commands use the javascript functions in a file named [my.js](https://github.com/brentp/slivar/blob/master/js/my.js) those are easily modified to allow more/less stringency or different logic.
 
 ```
 slivar expr --vcf $vcf --ped $ped \
