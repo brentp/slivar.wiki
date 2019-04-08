@@ -94,6 +94,6 @@ slivar expr --vcf $vcf --ped $ped \
      --trio "lenient_denovo:denovo(kid, mom, dad) && hqrv(variant, INFO, 0.005)" \
      --trio "lenient_ar:lenient_ar(kid, mom, dad) && hqrv(variant, INFO, 0.01) && INFO.gnomad_nhomalt_controls < 4" \
       | bcftools csq -s - --ncsq 40 -g $gff -l -f $fasta - -O u \
-      | slivar compound-hets -s lenient_denovo -s lenient_ar-p $ped > vcfs/$sample.comp-hets.vcf
+      | slivar compound-hets -s lenient_denovo -s lenient_ar-p $ped > vcfs/$name.comp-hets.vcf
 ```
 Note that for multi-sample VCFS, `-s` arguments to `compound-hets` make sure that only the trio(s) that passed the filters in the upstream `slivar` command are used to compose the 2 ends of a compound heterozgyote.
