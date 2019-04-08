@@ -71,11 +71,14 @@ The following 2 command encapsulate the current best-practices for finding denov
 The commands use the javascript functions in a file named [my.js](https://raw.githubusercontent.com/brentp/slivar/master/js/my.js) those are easily modified to allow more/less stringency or different logic.
 
 ```
+## set these variables
 vcf=path/to/vcf
 ped=path/to/ped
 fasta=/path/to/fasta
 gff=Homo_sapiens.GRCh37.82.gff.gz # ftp://ftp.ensembl.org/pub/grch37/release-84/gff3/homo_sapiens/
 name=mycohort
+## end variables
+
 slivar expr --vcf $vcf --ped $ped \
      --pass-only \
     --js my.js \
