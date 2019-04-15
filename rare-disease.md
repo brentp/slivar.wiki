@@ -64,10 +64,15 @@ which indicates that the current variant is compound-heterozygous in `$sample` w
 
 Even with a less stringent frequency filter of `< 0.005` and no filter on variant function (e.g. allowing synonymous). This can reduce the number of candidate pairs of variants down to about 1 dozen in a standard trio.
 
+## uniparental disomy (or deletions)
 
+using [my.js](https://raw.githubusercontent.com/brentp/slivar/master/js/my.js), users can find  variants with [uniparental-disomy](https://ghr.nlm.nih.gov/primer/inheritance/updimprinting) using:
+```
+       --trio "uniparent_disomy:uniparent_disomy(kid, mom, dad) && hqrv(variant, INFO, 1)" \
+```
 ## Full analysis for trios with unaffected parents
 
-The following 2 command encapsulate the current best-practices for finding denovos, x-linked denovos, recessives for X and autosome (including compound hets) and variants with [uniparental-disomy](https://ghr.nlm.nih.gov/primer/inheritance/updimprinting). For exomes, **these 2 commands will often result in ~20 variants per trio without even considering the variant effect (missense/synonymous/etc)**. And a majority of those variants are pairs of a compound-het so the number of unique genes is often under < 10.
+The following 2 command encapsulate the current best-practices for finding denovos, x-linked denovos, recessives for X and autosome (including compound hets. For exomes, **these 2 commands will often result in ~20 variants per trio without even considering the variant effect (missense/synonymous/etc)**. And a majority of those variants are pairs of a compound-het so the number of unique genes is often under < 10.
 The commands use the javascript functions in a file named [my.js](https://raw.githubusercontent.com/brentp/slivar/master/js/my.js) those are easily modified to allow more/less stringency or different logic.
 
 ```
@@ -87,7 +92,6 @@ slivar expr --vcf $vcf --ped $ped \
     --trio "x_denovo:x_denovo(kid, mom, dad) && hqrv(variant, INFO, 0.01) && (variant.CHROM == 'X' || variant.CHROM == 'chrX')" \
     --trio "recessive:recessive(kid, mom, dad) && hqrv(variant, INFO, 0.01)" \
     --trio "x_recessive:x_recessive(kid, mom, dad) && hqrv(variant, INFO, 0.01) && (variant.CHROM == 'X' || variant.CHROM == 'chrX')" \
-    --trio "uniparent_disomy:uniparent_disomy(kid, mom, dad) && hqrv(variant, INFO, 1)" \
      | bcftools csq -s - --ncsq 40 -g $gff -l -f $fasta - -o vcfs/$name.vcf
 
 # find compound hets, including where 1 end is a denovo
