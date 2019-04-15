@@ -68,7 +68,7 @@ Even with a less stringent frequency filter of `< 0.005` and no filter on varian
 
 using [my.js](https://raw.githubusercontent.com/brentp/slivar/master/js/my.js), users can find  variants with [uniparental-disomy](https://ghr.nlm.nih.gov/primer/inheritance/updimprinting) using:
 ```
-       --trio "uniparent_disomy:uniparent_disomy(kid, mom, dad) && hqrv(variant, INFO, 1)" \
+--trio "uniparent_disomy:uniparent_disomy(kid, mom, dad) && hqrv(variant, INFO, 1) && ((variant.REF.length + variant.ALT[0].length) == 2)"
 ```
 ## Full analysis for trios with unaffected parents
 
