@@ -84,9 +84,9 @@ slivar expr --vcf $vcf --ped $ped \
     --js my.js \
     -g gnomad.hg37.zip \
     --trio "denovo:denovo(kid, mom, dad) && hqrv(variant, INFO, 0.001)" \
-    --trio "x_denovo:x_denovo(kid, mom, dad) && hqrv(variant, INFO, 0.01)" \
+    --trio "x_denovo:x_denovo(kid, mom, dad) && hqrv(variant, INFO, 0.01) && (variant.CHROM == 'X' || variant.CHROM == 'chrX')" \
     --trio "recessive:recessive(kid, mom, dad) && hqrv(variant, INFO, 0.01)" \
-    --trio "x_recessive:x_recessive(kid, mom, dad) && hqrv(variant, INFO, 0.01)" \
+    --trio "x_recessive:x_recessive(kid, mom, dad) && hqrv(variant, INFO, 0.01) && (variant.CHROM == 'X' || variant.CHROM == 'chrX')" \
     --trio "uniparent_disomy:uniparent_disomy(kid, mom, dad) && hqrv(variant, INFO, 1)" \
      | bcftools csq -s - --ncsq 40 -g $gff -l -f $fasta - -o vcfs/$name.vcf
 
