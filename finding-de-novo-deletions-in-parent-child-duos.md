@@ -1,5 +1,5 @@
 ## duo-del
-`slivar duo-del` finds deletions in parent-child duos using non-transmission of alleles.
+`slivar duo-del` finds **structural deletions** in parent-child duos using non-transmission of alleles.
 For example, given genotypes of `1/1` for the parent and `0/0` for the child,
 we can infer that the child must have lost this portion of DNA relative to the parent (a DEL).
 
