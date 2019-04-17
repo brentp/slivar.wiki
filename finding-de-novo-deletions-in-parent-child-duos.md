@@ -1,0 +1,30 @@
+## duo-del
+`slivar duo-del` finds deletions in parent-child duos using non-transmission of alleles.
+For example, given genotypes of `1/1` for the parent and `0/0` for the child,
+we can infer that the child must have lost this portion of DNA relative to the parent (a DEL).
+
+In reality, this is **most likely a genotyping error**, but we can filter by:
+* using only high-quality variants 
+* removing problematic regions (LCRs, self-chains)
+* require consecutive signals like this to infer lost regions
+* removing apparent candidates interspersed with heterozygote calls in the child. 
+
+## Usage
+
+```
+slivar duo-del \
+   --ped $ped \
+   --exclude selfchain.bed \
+    $vcf > deletions.bed
+```
+Here `deletions.bed` should contain few, high-quality candidates, often only 1 candidate per 20 families.
+
+The use of an exclude file like `selfchain.bed` is **strongly recommended**. 
+One can be made (for hg38) with:
+```
+wget -O - http://hgdownload.cse.ucsc.edu/goldenpath/hg38/database/chainSelf.txt.gz \\
+      | zcat - \
+      | awk 'BEGIN{FS=OFS="\t"} $13 > 90 { print $3,$5,$6; print $7,$10,$11 }' \
+      | sort -k1,1 -k2,2n -k3,3n | bedtools merge -i /dev/stdin > selfchain.bed
+```
+
