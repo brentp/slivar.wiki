@@ -28,3 +28,4 @@ wget -O - http://hgdownload.cse.ucsc.edu/goldenpath/hg38/database/chainSelf.txt.
       | sort -k1,1 -k2,2n -k3,3n | bedtools merge -i /dev/stdin > selfchain.bed
 ```
 
+note that this is has the effect of looking for loss-of-heterozygosity, but the parent-child (lack of) transmission information gives more power than simply looking for LOH.
