@@ -22,7 +22,7 @@ Here `deletions.bed` should contain few, high-quality candidates, often only 1 c
 The use of an exclude file like `selfchain.bed` is **strongly recommended**. 
 One can be made (for hg38) with:
 ```
-wget -O - http://hgdownload.cse.ucsc.edu/goldenpath/hg38/database/chainSelf.txt.gz \\
+wget -O - http://hgdownload.cse.ucsc.edu/goldenpath/hg38/database/chainSelf.txt.gz \
       | zcat - \
       | awk 'BEGIN{FS=OFS="\t"} $13 > 90 { print $3,$5,$6; print $7,$10,$11 }' \
       | sort -k1,1 -k2,2n -k3,3n | bedtools merge -i /dev/stdin > selfchain.bed
