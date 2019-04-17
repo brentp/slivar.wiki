@@ -17,7 +17,7 @@ slivar duo-del \
    --exclude selfchain.bed \
     $vcf > deletions.bed
 ```
-Here `deletions.bed` should contain few, high-quality candidates, often only 1 candidate per 20 families.
+Here `deletions.bed` should contain few, high-quality candidates, often only 1 candidate per 20 families in high-quality exomes.
 
 The use of an exclude file like `selfchain.bed` is **strongly recommended**. 
 One can be made (for hg38) with:
