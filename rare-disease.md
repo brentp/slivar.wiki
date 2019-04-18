@@ -50,10 +50,14 @@ slivar expr \
   > comphets.vcf
 ```
 
-here, `trio_hets` defined in `functions.js` finds variants that are heterozygous in the kid and 1 (and only 1) parent. The result is annotated using `bcftools` and then sent to `slivar compound-hets`. 
+here, `trio_hets` defined in `functions.js` finds variants that are heterozygous in the kid and 1 (and only 1) parent. The result is annotated using `bcftools` and then sent to `slivar compound-hets`. The `-i 2` argument tells `slivar` that the 2nd (| delimited) column in the BCSQ record contains the gene name used for grouping. 
 
-The `-f BCSQ` argument tells `slivar` that the effect is in the `BCSQ` field in the INFO column of the VCF (this will be, for example `CSQ` on a VEP annotated VCF). 
-The `-i 2` argument tells `slivar` that the 2nd (| delimited) column in the BCSQ record contains the gene name used for grouping. 
+The `-f BCSQ` argument tells `slivar` that the effect is in the `BCSQ` field in the INFO column of the VCF (this will be, for example `CSQ` on a VEP annotated VCF). So, for VEP, the command would include:
+```
+-f CSQ -i 5
+```
+where 5 is the index of the SYMBOL field as reported by VEP.
+
 `slivar` then finds pairs of variants that are both het in the kid and het opposite parents so that we know they came from opposite haplotypes (this is `phase-by-inheritance`). 
 
 The output is a VCF of only comp-het variants with an extra INFO field of e.g.
