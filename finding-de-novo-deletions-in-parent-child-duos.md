@@ -22,10 +22,23 @@ Here `deletions.bed` should contain few, high-quality candidates, often only 1 c
 The use of an exclude file like `selfchain.bed` is **strongly recommended**. 
 One can be made (for hg38) with:
 ```
-wget -O - http://hgdownload.cse.ucsc.edu/goldenpath/hg38/database/chainSelf.txt.gz \
+(wget -O - http://hgdownload.cse.ucsc.edu/goldenpath/hg19/database/chainSelf.txt.gz \
       | zcat - \
       | awk 'BEGIN{FS=OFS="\t"} $13 > 90 { print $3,$5,$6; print $7,$10,$11 }' \
-      | sort -k1,1 -k2,2n -k3,3n | bedtools merge -i /dev/stdin > selfchain.bed
+      | sed -e 's/^chr//' ;
+ wget -O - https://github.com/lh3/varcmp/raw/master/scripts/LCR-hs37d5.bed.gz \
+      | zcat - ) \
+      | sort -k1,1 -k2,2n -k3,3n | bedtools merge > selfchain-LCR.hg19.bed
+```
+and for hg19 with:
+```
+(wget -O - http://hgdownload.cse.ucsc.edu/goldenpath/hg38/database/chainSelf.txt.gz \
+      | zcat - \
+      | awk 'BEGIN{FS=OFS="\t"} $13 > 90 { print $3,$5,$6; print $7,$10,$11 }';
+ wget -O - https://github.com/lh3/varcmp/blob/master/scripts/LCR-hs38.bed.gz \
+      | zcat - ) \
+      | sed -e 's/^chr//' \
+      | sort -k1,1 -k2,2n -k3,3n | bedtools merge > selfchain-LCR.hg38.bed
 ```
 
 note that this is has the effect of looking for loss-of-heterozygosity, but the parent-child (lack of) transmission information gives more power than simply looking for LOH.
