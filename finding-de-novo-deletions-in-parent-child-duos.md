@@ -20,7 +20,7 @@ slivar duo-del \
 Here `deletions.bed` should contain few, high-quality candidates, often only 1 candidate per 20 families in high-quality exomes.
 
 The use of an exclude file like `selfchain.bed` is **strongly recommended**. 
-One can be made (for hg38) with:
+One can be made for hg19 with:
 ```
 (wget -O - http://hgdownload.cse.ucsc.edu/goldenpath/hg19/database/chainSelf.txt.gz \
       | zcat - \
@@ -30,7 +30,7 @@ One can be made (for hg38) with:
       | zcat - ) \
       | sort -k1,1 -k2,2n -k3,3n | bedtools merge > selfchain-LCR.hg19.bed
 ```
-and for hg19 with:
+and for hg38 with:
 ```
 (wget -O - http://hgdownload.cse.ucsc.edu/goldenpath/hg38/database/chainSelf.txt.gz \
       | zcat - \
