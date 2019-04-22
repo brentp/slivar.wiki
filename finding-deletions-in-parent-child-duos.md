@@ -42,3 +42,14 @@ and for hg38 with:
 ```
 
 note that this is has the effect of looking for loss-of-heterozygosity, but the parent-child (lack of) transmission information gives more power than simply looking for LOH.
+
+In addition, to chrom, start, end, the output contains the following columns:
++ `n_supporting_sites`: the number of sites in the region where the parent and child were opposite homozygotes
++ `n_total_sites`: the total number of sites in the region (including low-quality and non-informative sites)
++ `kid_id`, `parent_id`: sample ids of the duo
++ `kid_median_dp`, `parent_median_dp`: median normalized depths of LOH sites in the event. The are normalized within samples to a mean of 1 and then within a site (across samples) to a mean of 1.
++ `hq_kid_hets`, `kid_hets`: number of high-quality, total hets in the kid in the event.
++ `hq_parent_hets`, `hq_parent_hom_alts`: number of high-quality hets and hom-alts variants in the parent, in the event.
+
+A high quality deletion will have zero (or a small percentage of) `hq_kid_hets`, and a `kid_median_dp` of ~0.5.
+If it is inherited, the parent will also have few (or zero) `hq_parent_hets` and a `parent_median_dp` of ~0.5.
