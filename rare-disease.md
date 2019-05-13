@@ -88,7 +88,7 @@ gff=Homo_sapiens.GRCh37.82.gff.gz # ftp://ftp.ensembl.org/pub/grch37/release-84/
 name=mycohort
 ## end variables
 bcftools norm -m- -f $fasta -w 10000 $vcf -O u \ # decompose and normalize if needed.
-  slivar expr --vcf /dev/stdin --ped $ped \
+ | slivar expr --vcf /dev/stdin --ped $ped \
      --pass-only \
     --js my.js \
     -g gnomad.hg37.zip \
@@ -100,7 +100,7 @@ bcftools norm -m- -f $fasta -w 10000 $vcf -O u \ # decompose and normalize if ne
 
 # find compound hets, including where 1 end is a denovo
 bcftools norm -m- -f $fasta -w 10000 $vcf -O u \ # decompose and normalize if needed.
-  slivar expr --vcf /dev/stdin --ped $ped \
+ | slivar expr --vcf /dev/stdin --ped $ped \
     --js my.js \
      -g gnomad.hg37.zip \
      --pass-only \
