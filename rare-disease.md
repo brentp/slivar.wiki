@@ -71,13 +71,13 @@ wget -qO - ftp://ftp.ncbi.nlm.nih.gov/pub/clinvar/gene_condition_source_id | cut
 ```
 slivar tsv \
   -s denovo \ # indicate which INFO fields were added in previous slivar commands
-  -s x_denovo \ 
+  -s x_denovo \
   -s recessive \
   -s x_recessive \
   # any info fields to add
   -i gnomad_popmax_af -i gnomad_popmax_af_filter -i gnomad_nhomalt \
   # or CSQ if VEP was used
-  -c BCSQ \ 
+  -c BCSQ \
   # this will lookup the pLI and description using the gene and add a column for each
   -g pli.lookup \
   -g clinvar_gene_desc.txt \
