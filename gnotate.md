@@ -40,14 +40,16 @@ The output will be `gnomad-2.1.zip`. The format of the `--field` argument is: `$
 
 ## Annotating with gnotate files.
 
-To use these files, we can specify --gnotate for each zip file in any of the `slivar` sub-commands. There is a `slivar gnotate` command if the only action required is annotation:
+To use these files, we can specify --gnotate for each zip file in any of the `slivar` sub-commands. `slivar expr` is generally used for filtering, but it can also be used for annotation:
 
 ```
-slivar gnotate \
+slivar expr \
     --gnotate gnomad-2.1.zip \
-    --expr "INFO.gnomad_nhomalt < 2" \ # variants absent from gnomad-2.1.zip will have a value of -1 for this.
-    --out my.annotated.bcf \
-    $my_cohort_vcf 
+    --info "INFO.gnomad_nhomalt < 2" \ # variants absent from gnomad-2.1.zip will have a value of -1 for this.
+    --out my.annotated-and-filtered.bcf \
+    -v $my_cohort_vcf 
 ```
 
-Once this command is completed, the `my.annotated.bcf` will contain INFO fields for `gnomad_nhomalt` and `gnomad_popmax_af`. The `--expr` here is optional, but, as with using `--gnotate` in, for example the `slivar expr` sub-command, the "gnotation" takes place first so that the result (in this case `gnomad_nhomalt`) will be available for use in the filter expression.
+To get a VCF without filtering, just don't specify `--info`.
+
+Once this command is completed, the `my.annotated-and-filtered.bcf` will contain INFO fields for `gnomad_nhomalt` and `gnomad_popmax_af`. The `--info` here is optional, but, as with using `--gnotate` in, for example the `slivar expr` sub-command, the "gnotation" takes place first so that the result (in this case `gnomad_nhomalt`) will be available for use in the filter expression.
