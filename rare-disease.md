@@ -30,27 +30,22 @@ fasta=/path/to/fasta
 gff=Homo_sapiens.GRCh37.82.gff.gz # ftp://ftp.ensembl.org/pub/grch37/release-84/gff3/homo_sapiens/
 name=mycohort
 ## end variables
-bcftools norm -m- -f $fasta -w 10000 $vcf -O u \ # decompose and normalize if needed.
- | slivar expr --vcf /dev/stdin --ped $ped \
-     --pass-only \
-    --js my.js \
-    -g gnomad.hg37.zip \
+slivar expr --vcf $bcf --ped $ped \
+    --pass-only \
+    -g /home/brentp/src/slivar/gnomad.hg38.v2.zip \
+    -g /home/brentp/src/slivar/topmed.hg38.dbsnp.151.zip \
+    --info "INFO.topmed_af < 0.05" \
+    --js ../slivar/js/my.js \
     --trio "denovo:denovo(kid, mom, dad) && hqrv(variant, INFO, 0.001)" \
     --trio "x_denovo:x_denovo(kid, mom, dad) && hqrv(variant, INFO, 0.01) && (variant.CHROM == 'X' || variant.CHROM == 'chrX')" \
     --trio "recessive:recessive(kid, mom, dad) && hqrv(variant, INFO, 0.01)" \
     --trio "x_recessive:x_recessive(kid, mom, dad) && hqrv(variant, INFO, 0.01) && (variant.CHROM == 'X' || variant.CHROM == 'chrX')" \
-     | bcftools csq -s - --ncsq 40 -g $gff -l -f $fasta - -o vcfs/$name.vcf
+    --trio "comphet_side:comphet_side(kid, mom, dad) && hqrv(variant, INFO, 0.01) && INFO.gnomad_nhomalt_controls < 10" \
+    | bcftools csq -s - --ncsq 40 -g $gff -l -f $fasta - -o vcfs/$cohort.vcf
 
-# find compound hets, including where 1 end is a denovo
-bcftools norm -m- -f $fasta -w 10000 $vcf -O u \ # decompose and normalize if needed.
- | slivar expr --vcf /dev/stdin --ped $ped \
-    --js my.js \
-     -g gnomad.hg37.zip \
-     --pass-only \
-     --trio "lenient_denovo:denovo(kid, mom, dad) && hqrv(variant, INFO, 0.005)" \
-     --trio "lenient_ar:lenient_ar(kid, mom, dad) && hqrv(variant, INFO, 0.01) && INFO.gnomad_nhomalt_controls < 4" \
-      | bcftools csq -s - --ncsq 40 -g $gff -l -f $fasta - -O u \
-      | slivar compound-hets -s lenient_denovo -s lenient_ar -p $ped > vcfs/$name.comp-hets.vcf
+# compound-hets then groups by gene:
+slivar compound-hets -v vcfs/$cohort.vcf -f BCSQ -i 2 \
+    --sample-field comphet_side --sample-field denovo -p $ped > vcfs/$cohort.ch.vcf
 ```
 Note that for multi-sample VCFS, `-s` arguments to `compound-hets` make sure that only the trio(s) that passed the filters in the upstream `slivar` command are used to compose the 2 ends of a compound heterozgyote.
 
