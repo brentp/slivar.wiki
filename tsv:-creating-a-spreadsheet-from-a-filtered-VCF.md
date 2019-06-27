@@ -35,7 +35,7 @@ slivar tsv \
   -g pli.lookup \
   -g clinvar_gene_desc.txt \
   -p $ped \
-  vcfs/$name.vcf > $name-variants.tsv
+  vcfs/$cohort.vcf > $cohort-variants.tsv
    
 # repeat for compound-hets VCF
 slivar tsv \
@@ -45,7 +45,7 @@ slivar tsv \
   -g pli.lookup \
   -g clinvar_gene_desc.txt \
   -p $ped \
-  vcfs/$name.comp-hets.vcf > $name-compound-hets.tsv
+  vcfs/$cohort.ch.vcf > $name-compound-hets.tsv
 ```
 
 these 2 files will contain the same columns so they can be concatenated as needed.
