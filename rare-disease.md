@@ -28,7 +28,7 @@ vcf=path/to/vcf
 ped=path/to/ped
 fasta=/path/to/fasta
 gff=Homo_sapiens.GRCh37.82.gff.gz # ftp://ftp.ensembl.org/pub/grch37/release-84/gff3/homo_sapiens/
-name=mycohort
+cohort=mycohort
 ## end variables
 slivar expr --vcf $bcf --ped $ped \
     --pass-only \
