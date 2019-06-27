@@ -30,11 +30,9 @@ fasta=/path/to/fasta
 gff=Homo_sapiens.GRCh37.82.gff.gz # ftp://ftp.ensembl.org/pub/grch37/release-84/gff3/homo_sapiens/
 cohort=mycohort
 ## end variables
-slivar expr --vcf $bcf --ped $ped \
+slivar expr --vcf $vcf --ped $ped \
     --pass-only \
     -g /home/brentp/src/slivar/gnomad.hg38.v2.zip \
-    -g /home/brentp/src/slivar/topmed.hg38.dbsnp.151.zip \
-    --info "INFO.topmed_af < 0.05" \
     --js ../slivar/js/my.js \
     --trio "denovo:denovo(kid, mom, dad) && hqrv(variant, INFO, 0.001)" \
     --trio "x_denovo:x_denovo(kid, mom, dad) && hqrv(variant, INFO, 0.01) && (variant.CHROM == 'X' || variant.CHROM == 'chrX')" \
@@ -48,5 +46,12 @@ slivar compound-hets -v vcfs/$cohort.vcf -f BCSQ -i 2 \
     --sample-field comphet_side --sample-field denovo -p $ped > vcfs/$cohort.ch.vcf
 ```
 Note that for multi-sample VCFS, `-s` arguments to `compound-hets` make sure that only the trio(s) that passed the filters in the upstream `slivar` command are used to compose the 2 ends of a compound heterozgyote.
+
+For hg38, it's wise to add:
+```
+    -g /home/brentp/src/slivar/topmed.hg38.dbsnp.151.zip \
+    --info "INFO.topmed_af < 0.05" \
+```
+to the first command above. This removes common variants that are found in hg38, but not present in gnomAD (which is lifted from GRCh37. Get the zip file for topmed [here](https://github.com/brentp/slivar/releases)
 
 The [TSV command](https://github.com/brentp/slivar/wiki/tsv:-creating-a-spreadsheet-from-a-filtered-VCF)  can be used to get these filtered VCFs into spreadsheets for final evaluation. See its [wiki page](https://github.com/brentp/slivar/wiki/tsv:-creating-a-spreadsheet-from-a-filtered-VCF) for more detail
