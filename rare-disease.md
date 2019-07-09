@@ -45,7 +45,7 @@ cohort=mycohort
     | bcftools csq -s - --ncsq 40 -g $gff -l -f $fasta - -o vcfs/$cohort.vcf
 
 # compound-hets then groups by gene:
-slivar compound-hets -v vcfs/$cohort.vcf -f BCSQ -i 2 \
+slivar compound-hets -v vcfs/$cohort.vcf -f BCSQ \
     --sample-field comphet_side --sample-field denovo -p $ped > vcfs/$cohort.ch.vcf
 ```
 Note that for multi-sample VCFS, `-s` arguments to `compound-hets` make sure that only the trio(s) that passed the filters in the upstream `slivar` command are used to compose the 2 ends of a compound heterozgyote.
