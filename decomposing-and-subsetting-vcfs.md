@@ -1,7 +1,7 @@
 slivar expects VCFs to be decomposed so that mult-allelic variants are split into separate variants.
 This should result in a single variant (and alternate allele) per line.
 
-In order to do this correctly, the VCF may need to be adjusted so that the `AD` field which indicates the (A)llelic (D)epths will be decomposed properly. In GATK, the AD header will appear as:
+In order to do this correctly, the VCF may need to be adjusted so that the `AD` field which indicates the (A)llelic (D)epths will be decomposed properly. In **older** versions of GATK, the `AD` header will appear as:
 ```
 ##FORMAT=<ID=AD,Number=.,Type=Integer,Description="Allelic depths for the ref and alt alleles in the order listed">
 ```
