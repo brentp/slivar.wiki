@@ -18,3 +18,5 @@ zcat $gatk_vcf \
   | bcftools norm -m - -w 10000 -f $fasta -O b -o $clean_bcf
 ```
 it is also important to change the header before sub-setting by sample (e.g. with `bcftools view -s`)
+
+The [default javascript functions in the slivar repo](https://github.com/brentp/slivar/blob/master/js/my.js) rely heavily on having the correct values in the `AD` field in order to calculate allele balance so this is a critical step.
