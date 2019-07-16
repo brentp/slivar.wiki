@@ -53,7 +53,7 @@ For pedigrees with 3 generations, we may want to find **de novos* in the F1 that
 #f1 spouse gma gpa kids
 s1  s2     s3  s4  s5,s6,s7
 s8  s9     s10 s11 s12,s13
-s14 s15    s16,s17,s18,s19,s20,s21,s22,s23,s24
+s14 s15    s16 s17 s18,s19,s20,s21,s22,s23,s24
 ```
 
 note that any column that ends with `s` will be available in the expression as a javascript array and multiple samples can be specified by commas. So, in this case, there are multiple `kids` and each family has a different number of kids.
