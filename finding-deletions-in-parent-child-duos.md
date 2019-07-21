@@ -35,7 +35,7 @@ and for hg38 with:
 (wget -O - http://hgdownload.cse.ucsc.edu/goldenpath/hg38/database/chainSelf.txt.gz \
       | zcat - \
       | awk 'BEGIN{FS=OFS="\t"} $13 > 90 { print $3,$5,$6; print $7,$10,$11 }';
- wget -O - https://github.com/lh3/varcmp/blob/master/scripts/LCR-hs38.bed.gz \
+ wget -O - https://github.com/lh3/varcmp/raw/master/scripts/LCR-hs38.bed.gz \
       | zcat - ) \
       | sed -e 's/^chr//' \
       | sort -k1,1 -k2,2n -k3,3n | bedtools merge > selfchain-LCR.hg38.bed
