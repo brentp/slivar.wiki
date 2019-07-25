@@ -35,13 +35,13 @@ cohort=mycohort
     --ped $ped \
     --pass-only \
     -g /home/brentp/src/slivar/gnomad.hg38.v2.zip \
-    --info "INFO.gnomad_popmax_af < 0.01 && variant.FILTER == 'PASS'" \
+    --info 'INFO.gnomad_popmax_af < 0.01 && variant.FILTER == "PASS"' \
     --js ../slivar/js/my.js \
-    --trio "denovo:denovo(kid, mom, dad) && INFO.gnomad_popmax_af < 0.001" \
-    --trio "recessive:recessive(kid, mom, dad)" \
-    --trio "x_denovo:x_denovo(kid, mom, dad) && (variant.CHROM == 'chrX' || variant.CHROM == 'X')" \
-    --trio "x_recessive:x_recessive(kid, mom, dad) && (variant.CHROM == 'chrX' || variant.CHROM == 'X')" \
-    --trio "comphet_side:comphet_side(kid, mom, dad) && INFO.gnomad_nhomalt_controls < 10" \
+    --trio 'denovo:denovo(kid, mom, dad) && INFO.gnomad_popmax_af < 0.001' \
+    --trio 'recessive:recessive(kid, mom, dad)' \
+    --trio 'x_denovo:x_denovo(kid, mom, dad) && (variant.CHROM == "chrX" || variant.CHROM == "X")' \
+    --trio 'x_recessive:x_recessive(kid, mom, dad) && (variant.CHROM == "chrX" || variant.CHROM == "X")' \
+    --trio 'comphet_side:comphet_side(kid, mom, dad) && INFO.gnomad_nhomalt_controls < 10' \
     | bcftools csq -s - --ncsq 40 -g $gff -l -f $fasta - -o vcfs/$cohort.vcf
 
 # compound-hets then groups by gene:
