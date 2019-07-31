@@ -1,7 +1,7 @@
-In short, simply add `INFO.impactful && $your_expressions` to limit to variants with a higher impact (e.g. excluding synonmous and intronic).
+In short, simply add `INFO.impactful && $your_expressions` to limit to variants with a higher impact (e.g. excluding synonmous and intronic). No additional files or flags are required to use this feature.
 
-In many cases, an analyst will want to limit to variants that are of a higher impact. 
-This is facilitated in part by the `tsv` sub-tool which reports the highest impact in each variant by parsing the CSQ and using an [ordered list](https://github.com/brentp/slivar/blob/master/src/slivarpkg/default-order.txt) of impacts seen in `VEP`, `bcftools` and `snpEff`.
+Often, an analyst will want to limit to variants that are of a higher impact. 
+This is facilitated, in part, by the `tsv` sub-tool which reports the highest impact in each variant by parsing the CSQ and using an [ordered list](https://github.com/brentp/slivar/blob/master/src/slivarpkg/default-order.txt) of impacts seen in `VEP`, `bcftools` and `snpEff`.
 
 In order to expose a simple way for the user to do minimal filtering on the highest impact in the CSQ, we have added in version 1.6 `INFO.impactful`; this value is `true` if any impact in the variant falls above the sentinel value of `"IMPACT_CUTOFF"`in the [default-order](https://github.com/brentp/slivar/blob/master/src/slivarpkg/default-order.txt) list.
 
