@@ -52,6 +52,6 @@ Note that for multi-sample VCFS, `-s` arguments to `compound-hets` make sure tha
 
 For hg38, it's wise to add `-g topmed.hg38.dbsnp.151.zip` to the first command and then add `INFO.topmed_af < 0.05` to the `--info` expression ( -g can be added multiple times). This removes common variants that are found in hg38, but not present in gnomAD (which is lifted from GRCh37). Get the zip file for topmed [here](https://github.com/brentp/slivar/releases)
 
-**Note** that this uses [impactful](https://github.com/brentp/slivar/wiki/impactful) which will remove, for example synonymous, intronic, intergenic. IF the VCF has not been previously annotated with VEP, bcftools, or snpEff, this will not be available.
+**Note** that this uses [impactful](https://github.com/brentp/slivar/wiki/impactful) which will remove, for example synonymous, intronic, intergenic. If the VCF has not been previously annotated with VEP, bcftools, or snpEff, this will not be available.
 
 The [TSV command](https://github.com/brentp/slivar/wiki/tsv:-creating-a-spreadsheet-from-a-filtered-VCF)  can be used to get these filtered VCFs into spreadsheets for final evaluation. See its [wiki page](https://github.com/brentp/slivar/wiki/tsv:-creating-a-spreadsheet-from-a-filtered-VCF) for more detail
