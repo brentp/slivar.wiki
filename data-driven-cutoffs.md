@@ -6,11 +6,15 @@ and remove many violations.
 
 Run as:
 ```
-slivar ddc --info-fields 'LCR,BaseQRankSum,FS,VQSLOD' --fmt-fields 'AB,GQ' $vcf $ped
+slivar ddc \
+    --chrom "chr15" \
+    --info-fields 'LCR,BaseQRankSum,FS,VQSLOD' \
+    --fmt-fields 'AB,GQ' $vcf $ped
 ```
 
 where the INFO fields (--info-fields) must be `Flag`, `Float`, or `Integer` fields with `Number` of `1` (or `0` for Flag). The `$vcf` must contain trios specified in the pedigree/fam file in `$ped`.
 
+**NOTE* that `--chrom` must be specified. For exomes, use `--chrom "*" ` to use the entire file. For genomes, the entire file will be too much data to render in the HTML output.
 
 The gif below shows usage:
 
