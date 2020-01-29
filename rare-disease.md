@@ -27,8 +27,8 @@ cohort=mycohort
     --trio 'comphet_side:comphet_side(kid, mom, dad) && INFO.gnomad_nhomalt_controls < 10' \
     | bcftools csq -s - --ncsq 40 -g $gff -l -f $fasta - -o vcfs/$cohort.vcf
 
-# compound-hets then groups by gene:
-slivar compound-hets -v vcfs/$cohort.vcf -f BCSQ \
+# compound-hets then groups by gene (it requires and automatically uses annotation from VEP/SnpEff/Bcftools to infer gene):
+slivar compound-hets -v vcfs/$cohort.vcf \
     --sample-field comphet_side --sample-field denovo -p $ped > vcfs/$cohort.ch.vcf
 ```
 Note that for multi-sample VCFS, `-s` arguments to `compound-hets` make sure that only the trio(s) that passed the filters in the upstream `slivar` command are used to compose the 2 ends of a compound heterozgyote.
