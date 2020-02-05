@@ -18,7 +18,7 @@ cohort=mycohort
     --ped $ped \
     --pass-only \
     -g /home/brentp/src/slivar/gnomad.hg38.v2.zip \
-    --info 'INFO.impactful && INFO.gnomad_popmax_af < 0.01 && variant.FILTER == "PASS"' \
+    --info 'INFO.impactful && INFO.gnomad_popmax_af < 0.01 && variant.FILTER == "PASS" && variant.ALT[0] != "*"' \
     --js ../slivar/js/slivar-functions.js \
     --family-expr 'denovo:fam.every(segregating_denovo) && INFO.gnomad_popmax_af < 0.001' \
     --family-expr 'recessive:fam.every(segregating_recessive)' \
