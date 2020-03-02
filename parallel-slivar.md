@@ -1,6 +1,6 @@
 On whole genome cohorts of many families or trios, `slivar expr` can take some time to run. To speed the (iterative) analysis of large and small cohorts, we provide `pslivar` which runs `slivar expr` in parallel across regions of the genome. Using this, we can do the [rare-disease](https://github.com/brentp/slivar/wiki/rare-disease) pipeline in ~5 minutes for a 150 exome trios and about 1 hour for 150 WGS trios using 32 CPUs.
 
-To run `pslivar`, a user should first get a `slivar expr` command that runs reliably. Then converting a `slivar` command to `pslivar` is as simple
+To run `pslivar`, a user should first get a `slivar expr` command that runs without error. Then converting a `slivar` command to `pslivar` is as simple
 as changing `slivar expr` to `pslivar`, adding `--fasta $reference`, and capturing the VCF output to STDOUT. (`$reference` is the fasta sequence associate with the genome build used for aligning and calling variants in the cohort.) By default `pslivar` will use all available cores. This can be adjusted by adding, for example: `--processes 12`.
 
 Here is a slivar command:
