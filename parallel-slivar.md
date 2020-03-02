@@ -22,3 +22,5 @@ and the corresponding `pslivar`
             --fasta $reference_fasta \ # NOTE: THIS IS ADDED
             > vcfs/$cohort$name.vcf # NOTE: this is changed to `>` from `-o` and can be piped to bgzip.
 ```
+
+**NOTE** that this only works for `slivar expr` and not for other commands like `compound-hets`.
