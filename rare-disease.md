@@ -33,6 +33,8 @@ slivar compound-hets -v vcfs/$cohort.vcf \
 ```
 Note that for multi-sample VCFS, `-s` arguments to `compound-hets` make sure that only the trio(s) that passed the filters in the upstream `slivar` command are used to compose the 2 ends of a compound heterozgyote.
 
+For speed, this can be automatically parallelized using [pslivar](https://github.com/brentp/slivar/wiki/parallel-slivar).
+
 For hg38, it's wise to add `-g topmed.hg38.dbsnp.151.zip` to the first command and then add `INFO.topmed_af < 0.05` to the `--info` expression ( -g can be added multiple times). This removes common variants that are found in hg38, but not present in gnomAD (which is lifted from GRCh37). Get the zip file for topmed along with the other zip files [here](https://github.com/brentp/slivar#gnotation-files)
 
 **Note** that this uses [impactful](https://github.com/brentp/slivar/wiki/impactful) which will remove, for example synonymous, intronic, intergenic. If the VCF has not been previously annotated with VEP, bcftools, or snpEff, this will not be available.
