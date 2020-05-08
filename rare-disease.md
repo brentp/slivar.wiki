@@ -40,3 +40,5 @@ For hg38, it's wise to add `-g topmed.hg38.dbsnp.151.zip` to the first command a
 **Note** that this uses [impactful](https://github.com/brentp/slivar/wiki/impactful) which will remove, for example synonymous, intronic, intergenic. If the VCF has not been previously annotated with VEP, bcftools, or snpEff, this will not be available.
 
 The [TSV command](https://github.com/brentp/slivar/wiki/tsv:-creating-a-spreadsheet-from-a-filtered-VCF)  can be used to get these filtered VCFs into spreadsheets for final evaluation. See its [wiki page](https://github.com/brentp/slivar/wiki/tsv:-creating-a-spreadsheet-from-a-filtered-VCF) for more detail
+
+[slivar-functions.js](https://raw.githubusercontent.com/brentp/slivar/master/js/slivar-functions.js) also contains a function, `segregating_dominant` for cases with a dominant mode of inheritance. Users can add this as needed, but remember that dominant will yield many more candidate variants.
