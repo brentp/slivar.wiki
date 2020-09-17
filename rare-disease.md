@@ -10,7 +10,9 @@ The commands use the javascript functions in a file named [slivar-functions.js](
 vcf=path/to/vcf
 ped=path/to/ped
 fasta=/path/to/fasta
-gff=/Homo_sapiens.GRCh38.96.gff3.gz # ftp://ftp.ensembl.org/pub/grch37/release-84/gff3/homo_sapiens/
+# ftp://ftp.ensembl.org/pub/grch37/release-84/gff3/homo_sapiens/
+# or hg38: ftp://ftp.ensembl.org/pub/release-96/gff3/homo_sapiens/
+gff=/Homo_sapiens.GRCh38.96.gff3.gz 
 cohort=mycohort
 ## end variables
 
