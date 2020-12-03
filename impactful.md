@@ -1,4 +1,4 @@
-In short, simply add `INFO.impactful && $your_expressions` to limit to variants with a higher impact (e.g. excluding synonymous and intronic). No additional files or flags are required to use this feature. To be more permissive, you can use `INFO.genic` which includes synonymous. Both of these can be customized by editing https://raw.githubusercontent.com/brentp/slivar/master/src/slivarpkg/default-order.txt and setting `SLIVAR_IMPACTFUL_ORDER` environment variable to the path to the updated file.
+In short, simply add `INFO.impactful && $your_expressions` to limit to variants with a higher impact (e.g. excluding synonymous and intronic). No additional files or flags are required to use this feature. To be more permissive, you can use `INFO.genic` which includes synonymous. **And** you can use [INFO.highest_impact_orer](#INFO.highest_impact_order) Both of these can be customized by editing https://raw.githubusercontent.com/brentp/slivar/master/src/slivarpkg/default-order.txt and setting `SLIVAR_IMPACTFUL_ORDER` environment variable to the path to the updated file.
 
 Often, an analyst will want to limit to variants that are of a "higher" impact. This decision is arbitrary, but, given an ordered list of all impacts annotated by existing tools, we can choose a permissive cutoff that still removes a large percentage of variant candidates.
  
@@ -17,3 +17,14 @@ The **order can be customized** by copying the `default-order.txt` file, re-arra
 ## genic
 
 slivar version `0.1.11` added `genic` which includes (by default) all `impactful` impacts along with `synonymous`, `gene`, `coding_sequence`, `mature_miRNA`, `5_prime_UTR_premature_start_codon_gain_variant`, `5_prime_UTR`, `3_prime_UTR`, `initiator_codon`, `miRNA`, `non_coding_transcript_exon`, `non_coding_exon`, `nc_transcript`, `exon_region`, `conserved_intron`
+
+## INFO.highest_impact_order
+
+`INFO.highest_impact_order` is filled with an integer value indicating the index in [default-order](https://github.com/brentp/slivar/blob/master/src/slivarpkg/default-order.txt). With this, it's possible to use an expression like:
+```
+INFO.highest_impact_order <= ImpactOrder.missense
+```
+to limit to variants of missense or higher, or, for example to get only (highest impact of) synonymous variants with:
+```
+INFO.highest_impact_order == ImpactOrder.synonymous
+```
