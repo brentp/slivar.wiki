@@ -14,4 +14,7 @@ which takes the `AF_POPMAX` and `Hom` fields from the genomes and exomes VCFs an
 
 The resulting file will be `gnomad.hg38.zip`
 
-In some cases, we may want to modify a field before adding it to the VCF. This must be done before using `make-gnotate`.
+## Limitations
+
+1. In some cases, we may want to modify a field before adding it to the VCF. This must be done before using `make-gnotate`.
+2. You must concatenate per-chromosome files into a single file (`bcftools concat` can do this quickly) before sending to `make-gnotate`.
