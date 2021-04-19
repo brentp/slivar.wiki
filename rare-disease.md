@@ -16,8 +16,10 @@ gff=/Homo_sapiens.GRCh38.96.gff3.gz
 cohort=mycohort
 ## end variables
 
-./slivar expr --vcf $vcf \
+bcftools csq -s - --ncsq 40 -g $gff -l -f $fasta $vcf -O u \
+| slivar expr --vcf - \
     --ped $ped \
+    -o vcfs/$cohort.vcf \
     --pass-only \
     -g /home/brentp/src/slivar/gnomad.hg38.v2.zip \
     --info 'INFO.impactful && INFO.gnomad_popmax_af < 0.01 && variant.FILTER == "PASS" && variant.ALT[0] != "*"' \
@@ -27,7 +29,6 @@ cohort=mycohort
     --family-expr 'x_denovo:(variant.CHROM == "X" || variant.CHROM == "chrX") && fam.every(segregating_denovo_x) && INFO.gnomad_popmax_af < 0.001' \
     --family-expr 'x_recessive:(variant.CHROM == "X" || variant.CHROM == "chrX") && fam.every(segregating_recessive_x)' \
     --trio 'comphet_side:comphet_side(kid, mom, dad) && INFO.gnomad_nhomalt < 10' \
-    | bcftools csq -s - --ncsq 40 -g $gff -l -f $fasta - -o vcfs/$cohort.vcf
 
 # compound-hets then groups by gene (it requires and automatically uses annotation from VEP/SnpEff/Bcftools to infer gene):
 slivar compound-hets -v vcfs/$cohort.vcf \
