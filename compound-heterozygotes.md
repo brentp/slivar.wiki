@@ -14,3 +14,9 @@ which indicates that the current variant is compound-heterozygous in `$sample`, 
 
 Even with a less stringent frequency filter of `< 0.005` and no filter on variant function (e.g. allowing synonymous). This can reduce the number of candidate pairs of variants down to about 1 dozen in a standard trio.
 The `$uniqid` is an integer that uniquely identifies a variant-pair in a sample.
+
+
+## Usage
+
+Note that by default, the `compound-hets` tool limits to certain impacts of variants. This can be adjusted using the `--skip` option.
+To set so that no variants are skipped, a user can specify, for example `--skip NONE`.
