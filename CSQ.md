@@ -3,6 +3,7 @@
 
 ```
 slivar expr \
+    --js js/csq.js \
     --info "INFO.gnomad_af < 0.05 && CSQs(INFO.CSQ, VCF.CSQ, ['SIFT']).some(function(csq) { return csq.CONSEQUENCE == 'missense' && csq.SIFT < 0.05 })"
     ...
 ```
@@ -52,6 +53,7 @@ Or we can put it all into a single expression with an anonymouse function to sen
 
 ```
 slivar expr \
+    --js js/csq.js \
     --info "INFO.gnomad_af < 0.05 && CSQs(INFO.CSQ, VCF.CSQ, ['SIFT']).some(function(csq) { return csq.CONSEQUENCE == 'missense' && csq.SIFT < 0.05 })"
     ...
 ```
