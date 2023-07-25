@@ -14,14 +14,18 @@ The consequence field in the VCF is an unstructured, "|"-delimited field that co
 
 `slivar` contains javascript in [js/csq.js](https://github.com/brentp/slivar/blob/master/js/csq.js) to facilitate working with these. That code can be concatenated with `js/slivar-functions.js` or your own javascript to provide the following functionality.
 
-Note that there will often be **multiple** CSQs for each variant. The user must pass `INFO.CSQ` (or `INFO.BCSQ` or `INFO.ANN`) and `VCF.CSQ` (or `VCF.BCSQ` ...) which contains the list of field-names present in the each consequence, to the `CSQs` function as follows:
+Note that:
+1. There will be a performance hit for using this so it's best to put it at the end of the --info expression so it will only have a cost when the other expressions pass.
+2. There will often be **multiple** CSQs for each variant.
+
+The user must pass `INFO.CSQ` (or `INFO.BCSQ` or `INFO.ANN`) and `VCF.CSQ` (or `VCF.BCSQ` ...) which contains the list of field-names present in the each consequence, to the `CSQs` function as follows:
 
 ```javascript
 CSQs(INFO.CSQ, VCF.CSQ, [])
 ```
-where numeric is an array of fields that should be converted from `String` to `Number`--this will likely include any allele-frequencies along with scores such as SIFT but can be empty if the user does not need to access any of the numeric fields.
+where the final argument (here `[]`) is an array of fields that should be converted from `String` to `Number`--this will likely include any allele-frequencies along with scores such as SIFT but can be empty if the user does not need to access any of the numeric fields.
 
-`CSQs` returns an array of `CSQ` objects. A CSQ object is just a javascript object with keys as defined in the CSQ header and values from that particular variant, so given a CSQ header from `VEP` like this:
+`CSQs` returns an array of `CSQ` objects. A CSQ object is simply a javascript object with keys as defined in the CSQ header and values from that particular variant, so given a CSQ header from `VEP` like this:
 
 ```
 ##INFO=<ID=CSQ,Number=.,Type=String,Description="Consequence type as predicted by VEP. Format: \
