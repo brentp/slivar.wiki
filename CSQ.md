@@ -20,7 +20,23 @@ CSQs(INFO.CSQ, VCF.CSQ, [])
 ```
 where numeric is an array of fields that should be converted from `String` to `Number`--this will likely include any allele-frequencies along with scores such as SIFT but can be empty if the user does not need to access any of the numeric fields.
 
-`CSQs` returns an array of `CSQ` objects, as such, it's common to check of `some` of them meet a criteria. In javascript, we can do this as:
+`CSQs` returns an array of `CSQ` objects. A CSQ object is just a javascript object with keys as defined in the CSQ header and values from that particular variant, so given a CSQ header from `VEP` like this:
+
+```
+##INFO=<ID=CSQ,Number=.,Type=String,Description="Consequence type as predicted by VEP. Format: \
+    Consequence|Codons|Amino_acids|Gene|SYMBOL|Feature|EXON|PolyPhen|SIFT|Protein_position|BIOTYPE">
+```
+The keys of the CSQ object are (NOTE **all caps for keys**): `['CONSEQUENCE', 'CODONS', 'AMINO_ACIDS', 'GENE', 'SYMBOL', 'FEATURE', 'EXON',
+ 'POLYPHEN', 'SIFT', 'PROTEIN_POSITION', 'BIOTYPE']`. So we can access, e.g. `csq.GENE`.
+Given a variant with a CSQ field like:
+```
+CSQ=upstream_gene_variant|||ENSG00000223972|DDX11L1|ENST00000456328|||||processed_transcript,\ # newline added for clarity
+  downstream_gene_variant|||ENSG00000227232|WASH7P|ENST00000488147|||||unprocessed_pseudogene
+```
+(NOTE there are multiple transcripts separated by ",") then `csq.GENE` would give `DDX11L1` for the first transcript and `WASH7P` for the 2nd transcript.
+
+
+It's likely we want to check that `some` of the CSQs for each variant meet a criteria. In javascript, we can do this as:
 
 ```javascript
 my_csqs.some(check_fn)
