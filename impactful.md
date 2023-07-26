@@ -28,3 +28,7 @@ to limit to variants of missense or higher, or, for example to get only (highest
 ```
 INFO.highest_impact_order == ImpactOrder.synonymous
 ```
+For impacts that start with a number this must be done as:
+```
+INFO.highest_impact_order < ImpactOrder['5_prime_utr']
+```
