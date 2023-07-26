@@ -16,7 +16,7 @@ The **order can be customized** by copying the `default-order.txt` file, re-arra
 
 ## genic
 
-slivar version `0.1.11` added `genic` which includes (by default) all `impactful` impacts along with `synonymous`, `gene`, `coding_sequence`, `mature_miRNA`, `5_prime_utr_premature_start_codon_gain_variant`, `5_prime_utr`, `3_prime_utr`, `initiator_codon`, `mirna`, `non_coding_transcript_exon`, `non_coding_exon`, `nc_transcript`, `exon_region`, `conserved_intron`
+slivar version `0.1.11` added `genic` which includes (by default) all `impactful` impacts along with `synonymous`, `gene`, `coding_sequence`, `mature_mirna`, `5_prime_utr_premature_start_codon_gain_variant`, `5_prime_utr`, `3_prime_utr`, `initiator_codon`, `mirna`, `non_coding_transcript_exon`, `non_coding_exon`, `nc_transcript`, `exon_region`, `conserved_intron`
 
 ## INFO.highest_impact_order
 
