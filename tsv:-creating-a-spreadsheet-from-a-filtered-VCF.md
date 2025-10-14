@@ -31,6 +31,8 @@ slivar tsv \
   -i gnomad_popmax_af -i gnomad_popmax_af_filter -i gnomad_nhomalt \
   # or CSQ if VEP was used
   -c BCSQ \
+  # csq-column allows reporting specific entries from the |-delimited CSQ string
+  --csq-column ALLELE \
   # this will lookup the pLI and description using the gene and add a column for each
   -g pli.lookup \
   -g clinvar_gene_desc.txt \
@@ -42,6 +44,7 @@ slivar tsv \
   -s slivar_comphet \
   -i gnomad_popmax_af -i gnomad_popmax_af_filter -i gnomad_nhomalt \
   -c BCSQ \
+  --csq-column ALLELE \
   -g pli.lookup \
   -g clinvar_gene_desc.txt \
   -p $ped \
